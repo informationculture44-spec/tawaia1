@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>توعية - منصة الوعي الرقمي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #0A2647;
+  --primary-light: #144272;
+  --secondary: #205295;
+  --accent: #2C74B3;
+  --accent-glow: #00D4FF;
+  --gold: #F5A623;
+  --gold-light: #FFD584;
+  --surface: #F8FAFC;
+  --surface-alt: #F1F5F9;
+  --text-dark: #0F172A;
+  --text-mid: #475569;
+  --text-light: #94A3B8;
+  --success: #10B981;
+  --error: #EF4444;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 2px 8px rgba(10,38,71,0.06);
+  --shadow-md: 0 8px 30px rgba(10,38,71,0.1);
+  --shadow-lg: 0 20px 60px rgba(10,38,71,0.15);
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-display: 'Almarai', sans-serif;
+  --font-body: 'Tajawal', sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--font-body); background: var(--surface); color: var(--text-dark); overflow-x: hidden; line-height: 1.8; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--primary); }
+::-webkit-scrollbar-thumb { background: var(--accent-glow); border-radius: 3px; }
+
+@keyframes fadeInUp { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
+@keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-12px); } }
+@keyframes pulse-glow { 0%,100% { box-shadow:0 0 20px rgba(0,212,255,0.2); } 50% { box-shadow:0 0 40px rgba(0,212,255,0.5); } }
+@keyframes gradient-shift { 0% { background-position:0% 50%; } 50% { background-position:100% 50%; } 100% { background-position:0% 50%; } }
+@keyframes scaleIn { from { opacity:0; transform:scale(0.9); } to { opacity:1; transform:scale(1); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+.animate-on-scroll { opacity:0; transform:translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.animate-on-scroll.visible { opacity:1; transform:translateY(0); }
+.animate-on-scroll.delay-1 { transition-delay:0.1s; }
+.animate-on-scroll.delay-2 { transition-delay:0.2s; }
+.animate-on-scroll.delay-3 { transition-delay:0.3s; }
+.animate-on-scroll.delay-4 { transition-delay:0.4s; }
+
+/* ====== NAVBAR ====== */
+.navbar { position:fixed; top:0; left:0; right:0; z-index:1000; padding:0 2rem; height:72px; display:flex; align-items:center; justify-content:space-between; background:rgba(10,38,71,0.85); backdrop-filter:blur(20px); border-bottom:1px solid rgba(0,212,255,0.1); transition:var(--transition); }
+.navbar.scrolled { background:rgba(10,38,71,0.95); box-shadow:0 4px 30px rgba(0,0,0,0.3); height:64px; }
+.nav-logo { display:flex; align-items:center; gap:12px; text-decoration:none; color:white; }
+.nav-logo-icon { width:42px; height:42px; border-radius:12px; background:linear-gradient(135deg,var(--accent-glow),var(--accent)); display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:900; color:var(--primary); transition:var(--transition); }
+.nav-logo:hover .nav-logo-icon { transform:rotate(-8deg) scale(1.05); box-shadow:0 0 20px rgba(0,212,255,0.4); }
+.nav-logo-text { font-family:var(--font-display); font-size:1.4rem; font-weight:800; }
+.nav-links { display:flex; align-items:center; gap:0.4rem; list-style:none; }
+.nav-links a { color:rgba(255,255,255,0.75); text-decoration:none; padding:0.5rem 0.9rem; border-radius:var(--radius-sm); font-size:0.9rem; font-weight:500; transition:var(--transition); position:relative; }
+.nav-links a:hover, .nav-links a.active { color:white; background:rgba(0,212,255,0.1); }
+.nav-links a.active::after { content:''; position:absolute; bottom:2px; left:50%; transform:translateX(-50%); width:20px; height:3px; border-radius:2px; background:var(--accent-glow); }
+.progress-bar { position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,var(--accent-glow),var(--gold)); z-index:1001; transition:width 0.15s ease; box-shadow:0 0 10px rgba(0,212,255,0.5); }
+.xp-badge { display:flex; align-items:center; gap:6px; background:linear-gradient(135deg,rgba(245,166,35,0.15),rgba(245,166,35,0.05)); border:1px solid rgba(245,166,35,0.3); padding:6px 14px; border-radius:20px; color:var(--gold-light); font-size:0.85rem; font-weight:700; }
+.menu-toggle { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px; }
+.menu-toggle span { width:24px; height:2px; background:white; border-radius:2px; transition:var(--transition); }
+
+/* ====== HERO ====== */
+.hero { position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(160deg,#030B1A 0%,var(--primary) 40%,var(--primary-light) 70%,var(--secondary) 100%); overflow:hidden; padding-top:72px; }
+.hero::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 20% 80%,rgba(0,212,255,0.08) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(245,166,35,0.06) 0%,transparent 50%); }
+.hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px); background-size:60px 60px; animation:gradient-shift 20s ease infinite; mask-image:radial-gradient(ellipse at center,black 30%,transparent 70%); }
+.particle { position:absolute; width:4px; height:4px; background:var(--accent-glow); border-radius:50%; opacity:0.3; animation:float 6s ease-in-out infinite; }
+.particle:nth-child(1){top:15%;left:10%;} .particle:nth-child(2){top:40%;left:85%;animation-delay:1.5s;width:6px;height:6px;} .particle:nth-child(3){top:70%;left:20%;animation-delay:3s;} .particle:nth-child(4){top:25%;left:70%;animation-delay:0.8s;width:5px;height:5px;}
+.hero-content { position:relative; z-index:2; text-align:center; padding:2rem; max-width:860px; }
+.hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.25); padding:8px 20px; border-radius:30px; color:var(--accent-glow); font-size:0.9rem; font-weight:500; margin-bottom:2rem; animation:fadeInUp 0.8s ease; }
+.hero-badge::before { content:''; width:8px; height:8px; background:var(--accent-glow); border-radius:50%; animation:pulse-glow 2s infinite; }
+.hero h1 { font-family:var(--font-display); font-size:clamp(2.5rem,6vw,4.2rem); font-weight:900; color:white; line-height:1.3; margin-bottom:1.5rem; animation:fadeInUp 0.8s ease 0.1s both; }
+.hero h1 .highlight { background:linear-gradient(135deg,var(--accent-glow),var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.hero-description { color:rgba(255,255,255,0.7); font-size:1.15rem; max-width:640px; margin:0 auto 2.5rem; line-height:1.9; animation:fadeInUp 0.8s ease 0.2s both; }
+.hero-actions { display:flex; align-items:center; justify-content:center; gap:1rem; animation:fadeInUp 0.8s ease 0.3s both; flex-wrap:wrap; }
+.btn { display:inline-flex; align-items:center; gap:8px; padding:14px 32px; border-radius:var(--radius); font-family:var(--font-body); font-size:1rem; font-weight:600; text-decoration:none; border:none; cursor:pointer; transition:var(--transition); }
+.btn-primary { background:linear-gradient(135deg,var(--accent-glow),var(--accent)); color:var(--primary); }
+.btn-primary:hover { transform:translateY(-3px); box-shadow:0 12px 35px rgba(0,212,255,0.35); }
+.btn-secondary { background:transparent; color:white; border:1.5px solid rgba(255,255,255,0.25); }
+.btn-secondary:hover { background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.4); transform:translateY(-3px); }
+.hero-stats { display:flex; justify-content:center; gap:3rem; margin-top:4rem; animation:fadeInUp 0.8s ease 0.4s both; }
+.hero-stat-value { font-family:var(--font-display); font-size:2.5rem; font-weight:900; color:white; }
+.hero-stat-label { color:rgba(255,255,255,0.5); font-size:0.85rem; margin-top:4px; }
+
+/* ====== SECTIONS ====== */
+.section { padding:6rem 2rem; position:relative; }
+.section-dark { background:linear-gradient(160deg,var(--primary) 0%,var(--primary-light) 100%); color:white; }
+.container { max-width:1200px; margin:0 auto; }
+.section-header { text-align:center; margin-bottom:4rem; }
+.section-tag { display:inline-block; background:linear-gradient(135deg,rgba(0,212,255,0.1),rgba(44,116,179,0.1)); color:var(--accent); padding:6px 18px; border-radius:20px; font-size:0.85rem; font-weight:700; letter-spacing:1px; margin-bottom:1rem; border:1px solid rgba(0,212,255,0.15); }
+.section-dark .section-tag { background:rgba(0,212,255,0.1); color:var(--accent-glow); border-color:rgba(0,212,255,0.2); }
+.section-title { font-family:var(--font-display); font-size:clamp(1.8rem,4vw,2.6rem); font-weight:800; color:var(--text-dark); margin-bottom:1rem; line-height:1.4; }
+.section-dark .section-title { color:white; }
+.section-subtitle { color:var(--text-mid); font-size:1.05rem; max-width:640px; margin:0 auto; }
+.section-dark .section-subtitle { color:rgba(255,255,255,0.6); }
+
+/* ====== FEATURE CARDS ====== */
+.features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:2rem; }
+.feature-card { position:relative; background:white; border-radius:var(--radius-lg); padding:2.5rem; border:1px solid rgba(0,0,0,0.04); transition:var(--transition); overflow:hidden; }
+.feature-card::before { content:''; position:absolute; top:0; right:0; width:100px; height:100px; background:radial-gradient(circle at top right,rgba(0,212,255,0.06),transparent 70%); border-radius:0 var(--radius-lg) 0 0; }
+.feature-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:rgba(0,212,255,0.15); }
+.feature-icon { width:56px; height:56px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin-bottom:1.5rem; }
+.feature-icon.blue { background:linear-gradient(135deg,#EFF6FF,#DBEAFE); color:var(--secondary); }
+.feature-icon.teal { background:linear-gradient(135deg,#F0FDFA,#CCFBF1); color:#0D9488; }
+.feature-icon.gold { background:linear-gradient(135deg,#FFFBEB,#FEF3C7); color:#D97706; }
+.feature-icon.purple { background:linear-gradient(135deg,#FAF5FF,#F3E8FF); color:#7C3AED; }
+.feature-icon.rose { background:linear-gradient(135deg,#FFF1F2,#FFE4E6); color:#E11D48; }
+.feature-icon.emerald { background:linear-gradient(135deg,#ECFDF5,#D1FAE5); color:#059669; }
+.feature-card h3 { font-family:var(--font-display); font-size:1.2rem; font-weight:700; margin-bottom:0.75rem; }
+.feature-card p { color:var(--text-mid); font-size:0.93rem; line-height:1.8; }
+
+/* ====== ARTICLE CARDS ====== */
+.articles-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:2rem; }
+.article-card { background:white; border-radius:var(--radius-lg); overflow:hidden; border:1px solid rgba(0,0,0,0.04); transition:var(--transition); cursor:pointer; }
+.article-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+.article-img { height:200px; position:relative; overflow:hidden; }
+.article-img-bg { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:4rem; background-size:cover; background-position:center; }
+.article-img-bg.bg-1 { background:linear-gradient(135deg,rgba(30,58,95,0.85),rgba(44,116,179,0.85)),url('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600') center/cover; }
+.article-img-bg.bg-2 { background:linear-gradient(135deg,rgba(124,58,237,0.85),rgba(167,139,250,0.85)),url('https://images.unsplash.com/photo-1504711434969-e33886168d5c?w=600') center/cover; }
+.article-img-bg.bg-3 { background:linear-gradient(135deg,rgba(13,148,136,0.85),rgba(20,184,166,0.85)),url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600') center/cover; }
+.article-img-bg.bg-4 { background:linear-gradient(135deg,rgba(217,119,6,0.85),rgba(245,166,35,0.85)),url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600') center/cover; }
+.article-img-bg.bg-5 { background:linear-gradient(135deg,rgba(225,29,72,0.85),rgba(251,113,133,0.85)),url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600') center/cover; }
+.article-tag { position:absolute; top:16px; right:16px; background:rgba(0,0,0,0.4); backdrop-filter:blur(10px); color:white; padding:4px 14px; border-radius:20px; font-size:0.8rem; font-weight:600; }
+.article-reading-time { position:absolute; bottom:16px; left:16px; background:rgba(0,0,0,0.5); color:white; padding:3px 10px; border-radius:8px; font-size:0.75rem; }
+.article-content { padding:1.8rem; }
+.article-content h3 { font-family:var(--font-display); font-size:1.15rem; font-weight:700; margin-bottom:0.6rem; line-height:1.6; }
+.article-content p { color:var(--text-mid); font-size:0.9rem; line-height:1.8; margin-bottom:1rem; }
+.article-meta { display:flex; align-items:center; justify-content:space-between; padding-top:1rem; border-top:1px solid #f1f5f9; }
+.article-meta span { color:var(--text-light); font-size:0.82rem; }
+.article-link { color:var(--accent); font-size:0.9rem; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px; transition:var(--transition); }
+.article-link:hover { gap:8px; }
+
+/* ====== VIDEO SECTION ====== */
+.videos-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:2rem; }
+.video-card { background:white; border-radius:var(--radius-lg); overflow:hidden; border:1px solid rgba(0,0,0,0.04); transition:var(--transition); }
+.video-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
+.video-thumb-link { display:block; position:relative; width:100%; height:220px; overflow:hidden; cursor:pointer; background:#0A2647; }
+.video-thumb-link img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease, filter 0.5s ease; }
+.video-thumb-link::after { content:''; position:absolute; inset:0; background:linear-gradient(0deg,rgba(10,38,71,0.45) 0%,rgba(10,38,71,0.1) 50%,rgba(10,38,71,0.05) 100%); transition:background 0.4s ease; }
+.video-card:hover .video-thumb-link img { transform:scale(1.08); filter:brightness(0.85); }
+.video-card:hover .video-thumb-link::after { background:linear-gradient(0deg,rgba(10,38,71,0.6) 0%,rgba(10,38,71,0.25) 50%,rgba(10,38,71,0.1) 100%); }
+.video-play-btn { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:2; width:64px; height:64px; border-radius:50%; background:rgba(255,255,255,0.95); display:flex; align-items:center; justify-content:center; box-shadow:0 6px 24px rgba(0,0,0,0.25); transition:var(--transition); }
+.video-play-btn::after { content:''; display:block; width:0; height:0; border-style:solid; border-width:11px 0 11px 20px; border-color:transparent transparent transparent var(--primary); margin-left:4px; }
+.video-card:hover .video-play-btn { transform:translate(-50%,-50%) scale(1.12); box-shadow:0 8px 32px rgba(0,212,255,0.35); background:white; }
+.video-duration-badge { position:absolute; bottom:12px; left:12px; z-index:2; background:rgba(0,0,0,0.75); backdrop-filter:blur(4px); color:white; padding:3px 10px; border-radius:6px; font-size:0.78rem; font-weight:600; letter-spacing:0.3px; }
+.video-info { padding:1.5rem; }
+.video-info h4 { font-family:var(--font-display); font-size:1.05rem; font-weight:700; margin-bottom:0.4rem; }
+.video-info p { color:var(--text-mid); font-size:0.88rem; line-height:1.7; }
+.video-source { display:inline-flex; align-items:center; gap:6px; margin-top:0.6rem; color:var(--accent); font-size:0.82rem; font-weight:600; text-decoration:none; transition:var(--transition); }
+.video-source:hover { gap:10px; color:var(--secondary); }
+
+/* ====== QUIZ ====== */
+.quiz-container { max-width:720px; margin:0 auto; background:white; border-radius:var(--radius-lg); padding:3rem; box-shadow:var(--shadow-md); border:1px solid rgba(0,0,0,0.04); }
+.quiz-progress { display:flex; align-items:center; gap:12px; margin-bottom:2rem; }
+.quiz-progress-bar { flex:1; height:6px; background:#E2E8F0; border-radius:3px; overflow:hidden; }
+.quiz-progress-fill { height:100%; background:linear-gradient(90deg,var(--accent-glow),var(--accent)); border-radius:3px; transition:width 0.5s ease; }
+.quiz-progress-text { font-size:0.85rem; color:var(--text-mid); font-weight:600; white-space:nowrap; }
+.quiz-question { font-family:var(--font-display); font-size:1.25rem; font-weight:700; margin-bottom:2rem; line-height:1.7; }
+.quiz-options { display:flex; flex-direction:column; gap:0.8rem; margin-bottom:2rem; }
+.quiz-option { display:flex; align-items:center; gap:14px; padding:1rem 1.3rem; border:2px solid #E2E8F0; border-radius:var(--radius); cursor:pointer; transition:var(--transition); font-size:0.95rem; background:white; }
+.quiz-option:hover { border-color:var(--accent); background:rgba(44,116,179,0.03); }
+.quiz-option.selected { border-color:var(--accent); background:rgba(0,212,255,0.06); }
+.quiz-option.correct { border-color:var(--success); background:rgba(16,185,129,0.08); }
+.quiz-option.wrong { border-color:var(--error); background:rgba(239,68,68,0.06); }
+.quiz-option-marker { width:32px; height:32px; border-radius:10px; background:#F1F5F9; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem; color:var(--text-mid); flex-shrink:0; transition:var(--transition); }
+.quiz-option.selected .quiz-option-marker { background:var(--accent); color:white; }
+.quiz-option.correct .quiz-option-marker { background:var(--success); color:white; }
+.quiz-option.wrong .quiz-option-marker { background:var(--error); color:white; }
+.quiz-feedback { padding:1rem 1.4rem; border-radius:var(--radius); margin-bottom:1.5rem; font-size:0.93rem; font-weight:500; display:none; line-height:1.7; }
+.quiz-feedback.correct-fb { display:block; background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; }
+.quiz-feedback.wrong-fb { display:block; background:#FEF2F2; color:#991B1B; border:1px solid #FECACA; }
+.quiz-btn { width:100%; padding:14px; border-radius:var(--radius); border:none; font-family:var(--font-body); font-size:1rem; font-weight:700; cursor:pointer; transition:var(--transition); background:linear-gradient(135deg,var(--accent),var(--secondary)); color:white; }
+.quiz-btn:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(44,116,179,0.3); }
+.quiz-btn:disabled { opacity:0.5; cursor:not-allowed; transform:none; box-shadow:none; }
+.quiz-results { text-align:center; padding:2rem 0; }
+.quiz-score-circle { width:160px; height:160px; border-radius:50%; background:linear-gradient(135deg,rgba(0,212,255,0.1),rgba(44,116,179,0.1)); border:4px solid var(--accent-glow); display:flex; flex-direction:column; align-items:center; justify-content:center; margin:0 auto 2rem; }
+.quiz-score-value { font-family:var(--font-display); font-size:3rem; font-weight:900; color:var(--accent); }
+.quiz-score-label { color:var(--text-mid); font-size:0.85rem; }
+.quiz-badge { display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,var(--gold),#F59E0B); color:white; padding:10px 24px; border-radius:30px; font-weight:700; font-size:1rem; margin-bottom:1.5rem; }
+.quiz-results h3 { font-family:var(--font-display); font-size:1.5rem; margin-bottom:0.75rem; }
+.quiz-results p { color:var(--text-mid); margin-bottom:2rem; }
+
+/* ====== TIPS ====== */
+.tips-container { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+.tip-card { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:var(--radius-lg); padding:2rem; transition:var(--transition); }
+.tip-card:hover { background:rgba(255,255,255,0.1); border-color:rgba(0,212,255,0.2); transform:translateY(-4px); }
+.tip-number { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--accent-glow),var(--accent)); color:white; font-weight:800; font-size:0.9rem; margin-bottom:1rem; }
+.tip-card h4 { font-family:var(--font-display); font-size:1.05rem; font-weight:700; margin-bottom:0.6rem; color:white; }
+.tip-card p { color:rgba(255,255,255,0.65); font-size:0.9rem; line-height:1.8; }
+
+/* ====== ABOUT ====== */
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+.about-visual { display:flex; align-items:center; justify-content:center; }
+.about-circle { width:300px; height:300px; border-radius:50%; background:linear-gradient(135deg,rgba(0,212,255,0.1),rgba(44,116,179,0.05)); border:2px solid rgba(0,212,255,0.15); display:flex; align-items:center; justify-content:center; }
+.about-circle-inner { width:190px; height:190px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--secondary)); display:flex; align-items:center; justify-content:center; font-size:4.5rem; color:white; box-shadow:0 20px 60px rgba(44,116,179,0.3); }
+.about-content h3 { font-family:var(--font-display); font-size:1.7rem; font-weight:800; margin-bottom:1.5rem; }
+.about-content p { color:var(--text-mid); font-size:0.95rem; line-height:2; margin-bottom:1.2rem; }
+.about-features { display:flex; flex-direction:column; gap:0.8rem; }
+.about-feature-item { display:flex; align-items:center; gap:12px; font-weight:500; font-size:0.95rem; }
+.about-feature-icon { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#EFF6FF,#DBEAFE); display:flex; align-items:center; justify-content:center; font-size:0.85rem; color:var(--accent); flex-shrink:0; }
+
+/* ====== REFERENCES SECTION ====== */
+.references-container { max-width:900px; margin:0 auto; }
+.ref-card { background:white; border-radius:var(--radius); padding:1.5rem; border:1px solid rgba(0,0,0,0.04); margin-bottom:1rem; transition:var(--transition); }
+.ref-card:hover { box-shadow:var(--shadow-sm); border-color:rgba(0,212,255,0.15); }
+.ref-card h4 { font-family:var(--font-display); font-size:1rem; font-weight:700; margin-bottom:0.4rem; color:var(--text-dark); line-height:1.6; }
+.ref-card p { color:var(--text-mid); font-size:0.88rem; line-height:1.7; }
+.ref-card a { color:var(--accent); font-size:0.85rem; text-decoration:none; word-break:break-all; }
+.ref-card a:hover { text-decoration:underline; }
+.ref-type { display:inline-block; padding:2px 10px; border-radius:12px; font-size:0.75rem; font-weight:600; margin-bottom:0.5rem; }
+.ref-type.academic { background:#EFF6FF; color:var(--secondary); }
+.ref-type.org { background:#ECFDF5; color:#059669; }
+.ref-type.platform { background:#FFF7ED; color:#D97706; }
+
+/* ====== CONTACT ====== */
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; }
+.contact-info h3 { font-family:var(--font-display); font-size:1.6rem; font-weight:800; color:white; margin-bottom:1rem; }
+.contact-info p { color:rgba(255,255,255,0.65); font-size:1rem; line-height:1.9; margin-bottom:2rem; }
+.contact-detail { display:flex; align-items:center; gap:14px; margin-bottom:1.2rem; color:rgba(255,255,255,0.8); }
+.contact-detail-icon { width:44px; height:44px; border-radius:12px; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.15); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+.contact-form-card { background:rgba(255,255,255,0.06); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.1); border-radius:var(--radius-lg); padding:2.5rem; }
+.form-group { margin-bottom:1.2rem; }
+.form-group label { display:block; color:rgba(255,255,255,0.8); font-size:0.9rem; font-weight:600; margin-bottom:8px; }
+.form-group input, .form-group textarea, .form-group select { width:100%; padding:12px 16px; background:rgba(255,255,255,0.06); border:1.5px solid rgba(255,255,255,0.12); border-radius:var(--radius-sm); color:white; font-family:var(--font-body); font-size:0.95rem; transition:var(--transition); outline:none; }
+.form-group input:focus, .form-group textarea:focus { border-color:var(--accent-glow); box-shadow:0 0 0 3px rgba(0,212,255,0.1); }
+.form-group input::placeholder, .form-group textarea::placeholder { color:rgba(255,255,255,0.3); }
+.form-group textarea { resize:vertical; min-height:120px; }
+.form-group select option { background:var(--primary); color:white; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.submit-btn { width:100%; padding:14px; border-radius:var(--radius); border:none; background:linear-gradient(135deg,var(--accent-glow),var(--accent)); color:var(--primary); font-family:var(--font-body); font-size:1rem; font-weight:700; cursor:pointer; transition:var(--transition); }
+.submit-btn:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,212,255,0.3); }
+.form-success { display:none; text-align:center; padding:2rem; color:white; }
+.form-success h4 { font-family:var(--font-display); font-size:1.3rem; margin-bottom:0.5rem; }
+
+/* ====== FOOTER ====== */
+.footer { background:#030B1A; padding:4rem 2rem 2rem; border-top:1px solid rgba(0,212,255,0.08); }
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; max-width:1200px; margin:0 auto; padding-bottom:3rem; border-bottom:1px solid rgba(255,255,255,0.06); }
+.footer-brand p { color:rgba(255,255,255,0.5); font-size:0.9rem; line-height:1.9; margin-top:1rem; max-width:300px; }
+.footer-col h4 { color:white; font-family:var(--font-display); font-size:1rem; font-weight:700; margin-bottom:1.2rem; }
+.footer-col ul { list-style:none; }
+.footer-col ul li { margin-bottom:0.6rem; }
+.footer-col ul li a { color:rgba(255,255,255,0.5); text-decoration:none; font-size:0.9rem; transition:var(--transition); }
+.footer-col ul li a:hover { color:var(--accent-glow); }
+.footer-bottom { display:flex; align-items:center; justify-content:space-between; max-width:1200px; margin:1.5rem auto 0; color:rgba(255,255,255,0.35); font-size:0.82rem; }
+
+/* ====== CHATBOT & BACK TO TOP ====== */
+.chatbot-btn { position:fixed; bottom:28px; left:28px; width:60px; height:60px; border-radius:50%; background:linear-gradient(135deg,var(--accent-glow),var(--accent)); color:white; border:none; cursor:pointer; font-size:1.5rem; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 30px rgba(0,212,255,0.3); z-index:999; transition:var(--transition); animation:pulse-glow 3s infinite; }
+.chatbot-btn:hover { transform:scale(1.1); }
+.back-to-top { position:fixed; bottom:28px; right:28px; width:48px; height:48px; border-radius:14px; background:var(--primary); color:white; border:1px solid rgba(0,212,255,0.2); cursor:pointer; font-size:1.2rem; display:flex; align-items:center; justify-content:center; z-index:999; opacity:0; transform:translateY(20px); transition:var(--transition); }
+.back-to-top.visible { opacity:1; transform:translateY(0); }
+.back-to-top:hover { background:var(--accent); }
+
+/* ====== MODAL ====== */
+.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.6); backdrop-filter:blur(6px); z-index:2000; display:none; align-items:flex-start; justify-content:center; padding:2rem; overflow-y:auto; }
+.modal-overlay.active { display:flex; }
+.modal-content { background:white; border-radius:var(--radius-lg); max-width:780px; width:100%; margin-top:5vh; padding:3rem; position:relative; animation:scaleIn 0.3s ease; }
+.modal-close { position:sticky; top:0; float:left; width:36px; height:36px; border-radius:50%; background:#F1F5F9; border:none; cursor:pointer; font-size:1.1rem; display:flex; align-items:center; justify-content:center; transition:var(--transition); z-index:10; }
+.modal-close:hover { background:#E2E8F0; }
+.modal-content h2 { font-family:var(--font-display); font-size:1.5rem; font-weight:800; margin-bottom:1.5rem; color:var(--text-dark); line-height:1.5; }
+.modal-content p { color:var(--text-mid); font-size:0.95rem; line-height:2; margin-bottom:1.2rem; }
+.modal-content h4 { font-family:var(--font-display); color:var(--text-dark); font-size:1.1rem; margin:1.5rem 0 0.8rem; }
+.modal-content ul { color:var(--text-mid); padding-right:1.5rem; margin-bottom:1rem; }
+.modal-content ul li { margin-bottom:0.5rem; line-height:1.9; font-size:0.93rem; }
+.modal-refs { margin-top:2rem; padding-top:1.5rem; border-top:2px solid #E2E8F0; }
+.modal-refs h4 { color:var(--accent); font-size:1rem; margin-bottom:1rem; }
+.modal-refs .ref-item { padding:0.6rem 0; border-bottom:1px solid #F1F5F9; font-size:0.85rem; color:var(--text-mid); line-height:1.7; }
+.modal-refs .ref-item a { color:var(--accent); text-decoration:none; word-break:break-all; }
+.modal-refs .ref-item a:hover { text-decoration:underline; }
+.modal-img-placeholder { width:100%; height:200px; border-radius:var(--radius); margin:1.5rem 0; background:linear-gradient(135deg,#E2E8F0,#F1F5F9); display:flex; align-items:center; justify-content:center; color:var(--text-light); font-size:0.85rem; text-align:center; border:1px dashed #CBD5E1; overflow:hidden; }
+.modal-img-placeholder img { width:100%; height:100%; object-fit:cover; }
+
+/* ====== RESPONSIVE ====== */
+@media (max-width:768px) {
+  .nav-links,.xp-badge { display:none; }
+  .menu-toggle { display:flex; }
+  .nav-links.open { display:flex; flex-direction:column; position:absolute; top:100%; left:0; right:0; background:rgba(10,38,71,0.98); padding:1rem; border-bottom:1px solid rgba(0,212,255,0.1); }
+  .hero-stats { gap:1.5rem; }
+  .hero-stat-value { font-size:1.8rem; }
+  .features-grid, .articles-grid, .videos-grid { grid-template-columns:1fr; }
+  .about-grid, .contact-grid { grid-template-columns:1fr; }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+  .form-row { grid-template-columns:1fr; }
+  .about-visual { display:none; }
+  .section { padding:4rem 1.2rem; }
+  .quiz-container { padding:2rem 1.2rem; }
+}
+</style>
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <a href="javascript:void(0)" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="nav-logo" title="توعية">
+    <div class="nav-logo-icon">تـ</div>
+    <span class="nav-logo-text">توعية</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="active">الرئيسية</a></li>
+    <li><a href="#features">المميزات</a></li>
+    <li><a href="#articles">المقالات</a></li>
+    <li><a href="#videos">الفيديوهات</a></li>
+    <li><a href="#quiz">الاختبارات</a></li>
+    <li><a href="#references">المراجع</a></li>
+    <li><a href="#about">عن المنصة</a></li>
+    <li><a href="#contact">تواصل</a></li>
+  </ul>
+  <div id="navRightArea" style="display:flex;align-items:center;gap:10px;">
+  <a href="#" onclick="openAuthModal('login');return false;" class="btn" style="padding:8px 20px;font-size:0.85rem;background:linear-gradient(135deg,var(--accent-glow),var(--accent));color:var(--primary);border-radius:var(--radius-sm);text-decoration:none;">تسجيل الدخول</a>
+  <div class="xp-badge"><span>⭐</span> <span id="xpValue">0 XP</span></div>
+</div>
+  <button class="menu-toggle" id="menuToggle" onclick="document.getElementById('navLinks').classList.toggle('open')"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+  <div class="hero-content">
+    <div class="hero-badge">منصة تعليمية تفاعلية مبنية على أبحاث أكاديمية</div>
+    <h1>عزّز <span class="highlight">وعيك الرقمي</span><br>وكن مصدراً للمعرفة الموثوقة</h1>
+    <p class="hero-description">منصة توعية بيئة تعليمية متكاملة تستند إلى معايير جمعية المكتبات الأمريكية (ALA) ومنظمة اليونسكو في محو الأمية المعلوماتية، مصممة خصيصاً لطلاب الجامعات العرب.</p>
+    <div class="hero-actions">
+      <a href="#quiz" class="btn btn-primary">ابدأ الاختبار ←</a>
+      <a href="#articles" class="btn btn-secondary">استكشف المقالات</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-value" data-count="5">0</div><div class="hero-stat-label">مقالات أكاديمية</div></div>
+      <div class="hero-stat"><div class="hero-stat-value" data-count="4">0</div><div class="hero-stat-label">فيديوهات تعليمية</div></div>
+      <div class="hero-stat"><div class="hero-stat-value" data-count="10">0</div><div class="hero-stat-label">أسئلة تفاعلية</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">لماذا توعية؟</span>
+      <h2 class="section-title">مميزات المنصة</h2>
+      <p class="section-subtitle">أدوات متقدمة ومحتوى علمي يساعدك على بناء مهارات التفكير النقدي</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card animate-on-scroll"><div class="feature-icon blue">📚</div><h3>مقالات مبنية على أبحاث</h3><p>محتوى مستند إلى دراسات أكاديمية محكَّمة من جامعات السلطان قابوس والكويت والجامعة الأمريكية في بيروت ومنظمة اليونسكو.</p></div>
+      <div class="feature-card animate-on-scroll delay-1"><div class="feature-icon teal">🎬</div><h3>فيديوهات حقيقية</h3><p>مقاطع فيديو تعليمية مختارة من مصادر موثوقة على YouTube تغطي مهارات التحقق وكشف التضليل الرقمي.</p></div>
+      <div class="feature-card animate-on-scroll delay-2"><div class="feature-icon gold">🧠</div><h3>اختبارات تفاعلية</h3><p>10 أسئلة مصممة بعناية تقيس مهارات التحقق من المعلومات مع تغذية راجعة فورية وشرح تفصيلي لكل إجابة.</p></div>
+      <div class="feature-card animate-on-scroll delay-3"><div class="feature-icon purple">🏆</div><h3>نظام المكافآت</h3><p>اكسب نقاط XP عند قراءة المقالات وإجابة الأسئلة. شارات إنجاز متعددة تحفزك على الاستمرار.</p></div>
+      <div class="feature-card animate-on-scroll delay-4"><div class="feature-icon rose">📖</div><h3>مراجع أكاديمية حقيقية</h3><p>كل مقال مُذيَّل بمراجع علمية حقيقية من قواعد بيانات SAGE وScienceDirect وCoursera وتقارير اليونسكو.</p></div>
+      <div class="feature-card animate-on-scroll delay-4"><div class="feature-icon emerald">🔗</div><h3>منصات تحقق عربية</h3><p>تعرّف على أهم المنصات العربية لكشف الأخبار الزائفة: مسبار، فتبينوا، ده بجد؟ وغيرها.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Articles -->
+<section class="section" style="background:var(--surface-alt);" id="articles">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">المكتبة المعرفية</span>
+      <h2 class="section-title">مقالات تعليمية مع مراجع أكاديمية</h2>
+      <p class="section-subtitle">محتوى عربي أصيل مستند إلى أبحاث ودراسات علمية محكَّمة</p>
+    </div>
+    <div class="articles-grid" id="articlesGrid"></div>
+  </div>
+</section>
+
+<!-- Videos -->
+<section class="section" id="videos">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">التعلّم البصري</span>
+      <h2 class="section-title">فيديوهات تعليمية حقيقية</h2>
+      <p class="section-subtitle">محتوى مرئي من YouTube يشرح مفاهيم الوعي المعلوماتي والتحقق من الأخبار</p>
+    </div>
+    <div class="videos-grid">
+      <div class="video-card animate-on-scroll">
+        <a href="https://youtu.be/YeAvuD-fgF8" target="_blank" rel="noopener" class="video-thumb-link">
+          <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&h=340&fit=crop&q=80" alt="محو الأمية المعلوماتية — طالب يدرس في مكتبة رقمية" loading="lazy">
+          <div class="video-play-btn"></div>
+          <span class="video-duration-badge">5:32</span>
+        </a>
+        <div class="video-info">
+          <h4>محو الأمية المعلوماتية — مقدمة شاملة</h4>
+          <p>فيديو أساسي يشرح مفهوم محو الأمية المعلوماتية وأهميته في العصر الرقمي.</p>
+          <a href="https://youtu.be/YeAvuD-fgF8" target="_blank" rel="noopener" class="video-source">📺 شاهد على YouTube ←</a>
+        </div>
+      </div>
+      <div class="video-card animate-on-scroll delay-1">
+        <a href="https://youtu.be/cSKGa_7XJkg" target="_blank" rel="noopener" class="video-thumb-link">
+          <img src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=600&h=340&fit=crop&q=80" alt="التحقق من الأخبار المزيفة — شاشة أخبار رقمية" loading="lazy">
+          <div class="video-play-btn"></div>
+          <span class="video-duration-badge">7:15</span>
+        </a>
+        <div class="video-info">
+          <h4>كيف تتحقق من الأخبار المزيفة؟</h4>
+          <p>يستعرض أدوات وتقنيات عملية للتحقق من صحة الأخبار المنتشرة عبر الإنترنت.</p>
+          <a href="https://youtu.be/cSKGa_7XJkg" target="_blank" rel="noopener" class="video-source">📺 شاهد على YouTube ←</a>
+        </div>
+      </div>
+      <div class="video-card animate-on-scroll delay-2">
+        <a href="https://youtu.be/pLlv2o6UfTU" target="_blank" rel="noopener" class="video-thumb-link">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&h=340&fit=crop&q=80" alt="التفكير النقدي — طالبة تحلل معلومات على حاسوبها" loading="lazy">
+          <div class="video-play-btn"></div>
+          <span class="video-duration-badge">6:48</span>
+        </a>
+        <div class="video-info">
+          <h4>مهارات التفكير النقدي في العصر الرقمي</h4>
+          <p>كيف تبني عقلية نقدية تحميك من التضليل المعلوماتي في الفضاء الرقمي.</p>
+          <a href="https://youtu.be/pLlv2o6UfTU" target="_blank" rel="noopener" class="video-source">📺 شاهد على YouTube ←</a>
+        </div>
+      </div>
+      <div class="video-card animate-on-scroll delay-3">
+        <a href="https://youtu.be/AkwWcHekMdo" target="_blank" rel="noopener" class="video-thumb-link">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=340&fit=crop&q=80" alt="البحث الأكاديمي — مجموعة طلاب يعملون على بحث علمي" loading="lazy">
+          <div class="video-play-btn"></div>
+          <span class="video-duration-badge">8:20</span>
+        </a>
+        <div class="video-info">
+          <h4>أساسيات البحث الأكاديمي وتوثيق المراجع</h4>
+          <p>دليل عملي لكتابة أبحاث جامعية متميزة مع الاستشهاد الصحيح بالمصادر.</p>
+          <a href="https://youtu.be/AkwWcHekMdo" target="_blank" rel="noopener" class="video-source">📺 شاهد على YouTube ←</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quiz -->
+<section class="section" style="background:var(--surface-alt);" id="quiz">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">اختبر معرفتك</span>
+      <h2 class="section-title">اختبار الوعي المعلوماتي</h2>
+      <p class="section-subtitle">10 أسئلة تقيس مهارات التحقق والتفكير النقدي</p>
+    </div>
+    <div class="quiz-container" id="quizContainer">
+      <div id="quizContent">
+        <div class="quiz-progress"><div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill"></div></div><span class="quiz-progress-text" id="quizProgressText"></span></div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <button class="quiz-btn" id="quizBtn" onclick="handleQuizAction()" disabled>تحقق من الإجابة</button>
+      </div>
+      <div id="quizResults" style="display:none" class="quiz-results"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Tips -->
+<section class="section section-dark" id="tips">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">نصائح عملية</span>
+      <h2 class="section-title">الاستخدام الأخلاقي للمعلومات</h2>
+      <p class="section-subtitle">مبادئ أساسية يجب على كل طالب جامعي الالتزام بها</p>
+    </div>
+    <div class="tips-container">
+      <div class="tip-card animate-on-scroll"><div class="tip-number">1</div><h4>احترم حقوق الملكية الفكرية</h4><p>دائماً انسب الأفكار والمعلومات لأصحابها الأصليين. الاقتباس بدون إسناد يُعد انتحالاً أكاديمياً يُعاقب عليه في جميع الجامعات.</p></div>
+      <div class="tip-card animate-on-scroll delay-1"><div class="tip-number">2</div><h4>تحقق قبل أن تشارك</h4><p>قبل مشاركة أي خبر أو معلومة، ارجع للمصدر الأصلي. تذكّر أن انتشار المعلومة لا يعني صحتها. استخدم منصات مثل "مسبار" و"فتبينوا" للتحقق.</p></div>
+      <div class="tip-card animate-on-scroll delay-2"><div class="tip-number">3</div><h4>استخدم قواعد البيانات الأكاديمية</h4><p>Google Scholar وPubMed وJSTOR أدوات أساسية للبحث العلمي. لا تعتمد على محركات البحث العامة فقط في أبحاثك الجامعية.</p></div>
+      <div class="tip-card animate-on-scroll delay-3"><div class="tip-number">4</div><h4>طبّق معيار CRAAP</h4><p>قيّم كل مصدر وفق خمسة معايير: الحداثة (Currency)، الصلة (Relevance)، المصداقية (Authority)، الدقة (Accuracy)، الغرض (Purpose).</p></div>
+      <div class="tip-card animate-on-scroll delay-4"><div class="tip-number">5</div><h4>وثّق بأسلوب APA أو MLA</h4><p>استخدم أدوات إدارة المراجع مثل Zotero أو Mendeley. التوثيق الدقيق يعزز مصداقية بحثك ويحميك من الانتحال الأكاديمي.</p></div>
+      <div class="tip-card animate-on-scroll delay-4"><div class="tip-number">6</div><h4>احذر الانحياز التأكيدي</h4><p>نميل طبيعياً لتصديق المعلومات التي تتوافق مع معتقداتنا. ابحث عن وجهات نظر مختلفة واقرأ المصادر المعارضة لرأيك أيضاً.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- References -->
+<section class="section" id="references">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">مصادر موثوقة</span>
+      <h2 class="section-title">المراجع الأكاديمية والمصادر</h2>
+      <p class="section-subtitle">جميع المصادر المستخدمة في محتوى المنصة — أبحاث محكَّمة ومنظمات دولية ومنصات تحقق</p>
+    </div>
+    <div class="references-container">
+      <div class="ref-card animate-on-scroll"><span class="ref-type academic">بحث محكَّم</span><h4>Al-Aufi, A. & Al-Azri, H. (2013). Information literacy in Oman's higher education: A descriptive-inferential approach.</h4><p>Journal of Librarianship and Information Science, 45(4), 335-346. SAGE Publications.</p><a href="https://journals.sagepub.com/doi/10.1177/0961000613486824" target="_blank">journals.sagepub.com ←</a></div>
+      <div class="ref-card animate-on-scroll delay-1"><span class="ref-type academic">بحث محكَّم</span><h4>Alkhezzi, F. & Hendal, B. (2017). Information literacy among graduate students in Kuwait University's College of Education.</h4><p>Education for Information, 33(4). IOS Press.</p><a href="https://journals.sagepub.com/doi/abs/10.3233/EFI-170141" target="_blank">journals.sagepub.com ←</a></div>
+      <div class="ref-card animate-on-scroll delay-2"><span class="ref-type org">منظمة دولية</span><h4>UNESCO (2014). Media and Information Literacy Kit for Arab Countries.</h4><p>مجموعة أدوات محو الأمية الإعلامية والمعلوماتية للدول العربية — مكتب اليونسكو بالقاهرة.</p><a href="https://www.unesco.org/en/articles/unesco-gave-boost-media-and-information-literacy-arab-states" target="_blank">unesco.org ←</a></div>
+      <div class="ref-card animate-on-scroll delay-3"><span class="ref-type org">منظمة أكاديمية</span><h4>ALA (2000). Information Literacy Competency Standards for Higher Education.</h4><p>المعايير الخمسة الأساسية لمحو الأمية المعلوماتية — جمعية المكتبات الأمريكية (ACRL).</p><a href="https://www.ala.org/acrl" target="_blank">ala.org ←</a></div>
+      <div class="ref-card animate-on-scroll delay-4"><span class="ref-type platform">منصة تعليمية</span><h4>جامعة سيدني (Coursera). محو الأمية المعلوماتية والرقمية لتحقيق النجاح في الجامعة.</h4><p>دورة تدريبية متكاملة باللغة العربية حول مهارات البحث وتقييم المصادر.</p><a href="https://www.coursera.org/learn/digital-literacy-ar" target="_blank">coursera.org ←</a></div>
+      <div class="ref-card animate-on-scroll delay-4"><span class="ref-type platform">منصة تحقق</span><h4>فتبينوا (Fatabyyano) — منصة عربية للتحقق من الأخبار (2014).</h4><p>منصة مستقلة رائدة في التحقق من المعلومات وتنقية المحتوى العربي من الإشاعات.</p><a href="https://fatabyyano.net" target="_blank">fatabyyano.net ←</a></div>
+      <div class="ref-card animate-on-scroll delay-4"><span class="ref-type platform">منصة تحقق</span><h4>مسبار (Misbar) — موقع عربي لفحص الحقيقة وكشف الكذب (2019).</h4><p>منصة مستقلة لفحص الأخبار والمعلومات المضللة مع تصنيفات دقيقة.</p><a href="https://www.misbar.com" target="_blank">misbar.com ←</a></div>
+      <div class="ref-card animate-on-scroll delay-4"><span class="ref-type academic">بحث محكَّم</span><h4>Melki, J. & Maaliki, L. (2015). Helping Arab Digital and Media Literacy Blossom: MDLAB.</h4><p>أكاديمية التربية الإعلامية والرقمية في بيروت — الحائزة على جائزة اليونسكو 2015.</p><a href="https://soas.lau.edu.lb/academics/centers-institutes/imrt/programs/media-digital-literacy.php" target="_blank">lau.edu.lb ←</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual animate-on-scroll"><div class="about-circle"><div class="about-circle-inner">تـ</div></div></div>
+      <div class="about-content animate-on-scroll delay-1">
+        <span class="section-tag">تعرّف علينا</span>
+        <h3>عن منصة توعية</h3>
+        <p>منصة <strong>توعية</strong> مشروع أكاديمي تطبيقي يستند إلى معايير جمعية المكتبات الأمريكية (ALA) ومعايير اليونسكو لمحو الأمية الإعلامية والمعلوماتية. صُمِّمت لسد الفجوة في المحتوى العربي التفاعلي المتخصص.</p>
+        <p>جميع المقالات مبنية على أبحاث محكَّمة منشورة في مجلات عالمية، والفيديوهات مختارة من مصادر تعليمية موثوقة، والاختبارات مصممة وفق أسس علم النفس التربوي.</p>
+        <div class="about-features">
+          <div class="about-feature-item"><div class="about-feature-icon">✓</div><span>محتوى مُراجَع يستند إلى 8+ مراجع أكاديمية</span></div>
+          <div class="about-feature-item"><div class="about-feature-icon">✓</div><span>فيديوهات حقيقية مضمنة من YouTube</span></div>
+          <div class="about-feature-item"><div class="about-feature-icon">✓</div><span>روابط لمنصات تحقق عربية حقيقية</span></div>
+          <div class="about-feature-item"><div class="about-feature-icon">✓</div><span>تصميم متجاوب بمعايير احترافية</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section section-dark" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info animate-on-scroll">
+        <span class="section-tag">ابقَ على تواصل</span>
+        <h3>تواصل معنا</h3>
+        <p>نُقدِّر ملاحظاتك واقتراحاتك. لا تتردد في التواصل معنا.</p>
+        <div class="contact-detail"><div class="contact-detail-icon">📧</div><span>BSU@tawaia.edu</span></div>
+        <div class="contact-detail"><div class="contact-detail-icon">📍</div><span>كلية اداب — جامعة بني سويف</span></div>
+        <div class="contact-detail"><div class="contact-detail-icon">🕐</div><span>الأحد — الخميس: 9 ص — 5 م</span></div>
+      </div>
+      <div class="contact-form-card animate-on-scroll delay-1">
+        <form id="contactForm" onsubmit="handleFormSubmit(event)">
+          <div class="form-row">
+            <div class="form-group"><label>الاسم</label><input type="text" placeholder="أدخل اسمك" required></div>
+            <div class="form-group"><label>البريد الإلكتروني</label><input type="email" placeholder="example@email.com" required></div>
+          </div>
+          <div class="form-group"><label>الرسالة</label><textarea placeholder="اكتب رسالتك هنا..." required></textarea></div>
+          <button type="submit" class="submit-btn">إرسال الرسالة</button>
+        </form>
+        <div class="form-success" id="formSuccess"><div style="font-size:3rem;margin-bottom:1rem;">✅</div><h4>تم إرسال رسالتك بنجاح!</h4><p style="color:rgba(255,255,255,0.6);">سنتواصل معك في أقرب وقت</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="javascript:void(0)" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="nav-logo"><div class="nav-logo-icon">تـ</div><span class="nav-logo-text">توعية</span></a><p>منصة تعليمية عربية متخصصة في تعزيز الوعي المعلوماتي والتفكير النقدي لدى طلاب الجامعات، مبنية على أبحاث أكاديمية محكَّمة.</p></div>
+    <div class="footer-col"><h4>الصفحات</h4><ul><li><a href="#home">الرئيسية</a></li><li><a href="#articles">المقالات</a></li><li><a href="#videos">الفيديوهات</a></li><li><a href="#quiz">الاختبارات</a></li></ul></div>
+    <div class="footer-col"><h4>المزيد</h4><ul><li><a href="#references">المراجع</a></li><li><a href="#about">عن المنصة</a></li><li><a href="#contact">تواصل</a></li><li><a href="#tips">نصائح</a></li></ul></div>
+    <div class="footer-col"><h4>منصات التحقق</h4><ul><li><a href="https://fatabyyano.net" target="_blank">فتبينوا</a></li><li><a href="https://www.misbar.com" target="_blank">مسبار</a></li><li><a href="https://www.coursera.org/learn/digital-literacy-ar" target="_blank">Coursera</a></li><li><a href="https://scholar.google.com" target="_blank">Google Scholar</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 توعية. جميع الحقوق محفوظة.</span><span>مشروع أكاديمي — جامعة المنوفية</span></div>
+</footer>
+
+<button class="chatbot-btn" onclick="window.open('https://chat.openai.com','_blank')">💬</button>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- Article Modal -->
+<div class="modal-overlay" id="articleModal"><div class="modal-content" id="articleModalContent"><button class="modal-close" onclick="closeArticle()">✕</button><div id="articleBody"></div></div></div>
+
+<script>
+/* ====== ARTICLES DATA ====== */
+const articles = [
+  {
+    title: "محو الأمية المعلوماتية: المفهوم والأهمية في العصر الرقمي",
+    tag: "المفهوم الأساسي", bg: "bg-1", icon: "📘", time: "10 دقائق",
+    summary: "تعريف شامل لمحو الأمية المعلوماتية وفق معايير ALA واليونسكو مع توضيح أهميته للطلاب الجامعيين.",
+    body: `<h2>محو الأمية المعلوماتية: المفهوم والأهمية في العصر الرقمي</h2>
+    <p>عرّفت جمعية المكتبات الأمريكية (ALA) عام 1989 محو الأمية المعلوماتية بأنها مجموعة من القدرات التي تتطلب من الفرد إدراك متى تكون المعلومات مطلوبة، وامتلاك القدرة على تحديد مكانها وتقييمها واستخدامها بفعالية. هذا التعريف لا يزال حجر الأساس الذي تبني عليه المؤسسات الأكاديمية برامجها التعليمية.</p>
+    <h4>لماذا أصبح هذا المفهوم ضرورياً؟</h4>
+    <p>في عام 2014، أنتج مكتب اليونسكو بالقاهرة مجموعة أدوات متكاملة لمحو الأمية الإعلامية والمعلوماتية مخصصة للدول العربية، مما يعكس إدراك المجتمع الدولي لأهمية هذه المهارات في سياقنا الإقليمي. وفي أبريل 2015، نظمت اليونسكو المنتدى الإقليمي لمحو الأمية الإعلامية في القاهرة بمشاركة 140 مشاركاً من 14 دولة عربية.</p>
+    <h4>المعايير الخمسة الأساسية (ACRL)</h4>
+    <ul>
+      <li><strong>المعيار الأول:</strong> القدرة على تحديد طبيعة المعلومة المطلوبة ونطاقها بدقة.</li>
+      <li><strong>المعيار الثاني:</strong> الوصول إلى المعلومات بكفاءة وفعالية باستخدام مصادر متنوعة.</li>
+      <li><strong>المعيار الثالث:</strong> تقييم المعلومات ومصادرها تقييماً نقدياً ودمجها في قاعدة المعرفة.</li>
+      <li><strong>المعيار الرابع:</strong> استخدام المعلومات بشكل فعال لتحقيق أهداف محددة.</li>
+      <li><strong>المعيار الخامس:</strong> فهم القضايا الأخلاقية والقانونية المرتبطة باستخدام المعلومات.</li>
+    </ul>
+    <h4>واقع محو الأمية المعلوماتية في الجامعات العربية</h4>
+    <p>كشفت دراسة أجراها الباحثان الخزي وهندال (2017) على طلاب الدراسات العليا في كلية التربية بجامعة الكويت أن الطلاب يمتلكون مهارات متواضعة نسبياً في محو الأمية المعلوماتية، مع ضعف واضح في استخدام خدمات المكتبة الأكاديمية. وفي سياق مشابه، أظهرت دراسة العوفي والعزري (2013) في جامعة السلطان قابوس بعُمان أن مهارة الوصول إلى المعلومات وتحديد موقعها حصلت على أدنى الدرجات بين مهارات Big6.</p>
+    <p>هذه النتائج تؤكد الحاجة الملحة لمنصات تعليمية تفاعلية مثل "توعية" لسد هذه الفجوة المعرفية وتعزيز قدرات الطلاب في التعامل النقدي مع المعلومات.</p>`,
+    refs: [
+      { text: 'ALA (1989). Presidential Committee on Information Literacy: Final Report.', url: 'https://www.ala.org/acrl' },
+      { text: 'Al-Aufi, A. & Al-Azri, H. (2013). Information literacy in Oman\'s higher education. JLIS, 45(4), 335-346.', url: 'https://journals.sagepub.com/doi/10.1177/0961000613486824' },
+      { text: 'Alkhezzi, F. & Hendal, B. (2017). Information literacy among graduate students, Kuwait University.', url: 'https://journals.sagepub.com/doi/abs/10.3233/EFI-170141' },
+      { text: 'UNESCO (2015). Regional Forum on MIL in Arab States, Cairo.', url: 'https://www.unesco.org/en/articles/unesco-gave-boost-media-and-information-literacy-arab-states' },
+    ]
+  },
+  {
+    title: "كيف تُقيِّم مصادر المعلومات على الإنترنت؟",
+    tag: "تقييم المصادر", bg: "bg-2", icon: "🔍", time: "8 دقائق",
+    summary: "دليل عملي شامل لتطبيق معيار CRAAP الأكاديمي لتمييز المصادر الموثوقة من المضللة.",
+    body: `<h2>كيف تُقيِّم مصادر المعلومات على الإنترنت؟</h2>
+    <p>في ظل الانفجار المعلوماتي الذي يشهده العالم، أصبحت القدرة على تقييم المصادر مهارة لا غنى عنها. تقدم جامعة سيدني عبر منصة Coursera دورة متكاملة باللغة العربية تتضمن استراتيجيات عملية لتطوير مهارات البحث وتقييم المصادر.</p>
+    <h4>معيار CRAAP لتقييم المصادر</h4>
+    <ul>
+      <li><strong>الحداثة (Currency):</strong> متى نُشرت المعلومة؟ في المجالات العلمية السريعة، المعلومات التي تجاوز عمرها 5 سنوات قد تكون قديمة.</li>
+      <li><strong>الصلة (Relevance):</strong> هل المعلومة تتعلق مباشرة بموضوعك؟ هل مستوى العمق يناسب احتياجاتك الأكاديمية؟</li>
+      <li><strong>المصداقية (Authority):</strong> من هو المؤلف؟ ابحث عن اسمه في Google Scholar. هل ينتمي لمؤسسة أكاديمية؟</li>
+      <li><strong>الدقة (Accuracy):</strong> هل المعلومات مدعومة بأدلة ومراجع؟ هل يمكن التحقق منها من مصادر مستقلة؟</li>
+      <li><strong>الغرض (Purpose):</strong> هل المحتوى إعلامي أم تجاري أم دعائي؟ هل هناك تحيّز واضح؟</li>
+    </ul>
+    <h4>القراءة الجانبية (Lateral Reading)</h4>
+    <p>أظهرت دراسة من مجموعة ستانفورد للتعليم التاريخي أن المحققين المحترفين يتفوقون على الأكاديميين في كشف المعلومات الزائفة من خلال استخدام "القراءة الجانبية" — أي البحث عن معلومات مؤكدة من مصادر خارجية بدلاً من الاكتفاء بتحليل المصدر الأصلي فقط.</p>
+    <h4>أدوات عملية للتحقق</h4>
+    <ul>
+      <li>Google Scholar — للبحث في الأدبيات الأكاديمية المحكَّمة</li>
+      <li>JSTOR وScienceDirect — قواعد بيانات أكاديمية متخصصة</li>
+      <li>Crossref — للتحقق من الاستشهادات والمعرفات الرقمية (DOI)</li>
+      <li>Zotero / Mendeley — لإدارة المراجع وتنظيمها</li>
+    </ul>`,
+    refs: [
+      { text: 'جامعة سيدني (Coursera). محو الأمية المعلوماتية والرقمية لتحقيق النجاح في الجامعة.', url: 'https://www.coursera.org/learn/digital-literacy-ar' },
+      { text: 'Stanford History Education Group (2017). Civic Online Reasoning study.', url: 'https://sheg.stanford.edu' },
+    ]
+  },
+  {
+    title: "كشف الأخبار الزائفة: أدوات ومنصات عربية حقيقية",
+    tag: "الأخبار الزائفة", bg: "bg-3", icon: "⚠️", time: "12 دقائق",
+    summary: "تعرّف على أبرز أنماط التضليل الإعلامي والمنصات العربية الحقيقية للتحقق من الأخبار.",
+    body: `<h2>كشف الأخبار الزائفة: أدوات ومنصات عربية حقيقية</h2>
+    <p>تُعرّف شبكة الصحافة الأخلاقية الخبر الزائف بأنه خبر مختلق عمداً يُنشر بقصد خداع المتلقي وحثه على تصديق الأكاذيب. في العالم العربي، ظهرت عدة منصات مستقلة متخصصة في مكافحة هذه الظاهرة.</p>
+    <h4>أنماط التضليل المعلوماتي</h4>
+    <ul>
+      <li><strong>التلفيق الكامل:</strong> معلومات مُختلقة بالكامل تُنشر بهدف الإثارة أو التأثير على الرأي العام.</li>
+      <li><strong>التضليل بالسياق:</strong> معلومات صحيحة مأخوذة خارج سياقها الأصلي لتعطي انطباعاً مغايراً.</li>
+      <li><strong>التلاعب بالصور والفيديو:</strong> استخدام أدوات التعديل الرقمي لإنشاء محتوى بصري مزيف.</li>
+      <li><strong>العناوين المضللة (Clickbait):</strong> عناوين مبالغ فيها لا تعكس المحتوى الفعلي للمقال.</li>
+    </ul>
+    <h4>منصات التحقق العربية الحقيقية</h4>
+    <ul>
+      <li><strong>فتبينوا (fatabyyano.net):</strong> منصة أردنية مستقلة انطلقت عام 2014، من أوائل المنصات العربية في التحقق من الأخبار. تُصنف المحتوى بدقة: مضلل، كاذب، صحيح.</li>
+      <li><strong>مسبار (misbar.com):</strong> منصة عربية مستقلة انطلقت 2019 بمكاتب في الأردن والولايات المتحدة. تقدم تصنيفات متنوعة للأخبار مع بيانات إحصائية.</li>
+      <li><strong>ده بجد؟:</strong> منصة مصرية للتحقق بدأت 2013 تغطي جميع أنواع الأخبار.</li>
+      <li><strong>هيئة مكافحة الإشاعات:</strong> منصة سعودية انطلقت 2012 بأكثر من مليون متابع.</li>
+    </ul>
+    <h4>أدوات التحقق الرقمي</h4>
+    <ul>
+      <li>Google Images (البحث العكسي) — للتحقق من أصل الصور</li>
+      <li>FotoForensics — لكشف التلاعب في الصور</li>
+      <li>InVID — إضافة متصفح لتحليل الفيديوهات</li>
+      <li>Watch Frame by Frame — لفحص تفاصيل مقاطع الفيديو</li>
+    </ul>`,
+    refs: [
+      { text: 'فتبينوا — منصة التحقق من الأخبار العربية (2014).', url: 'https://fatabyyano.net' },
+      { text: 'مسبار — موقع عربي لفحص الحقيقة (2019).', url: 'https://www.misbar.com' },
+      { text: 'مجلة الجزيرة: دور المنصات العربية للتحقق من الأخبار في مكافحة التضليل.', url: 'https://aljazeerajournal.aljazeera.net' },
+    ]
+  },
+  {
+    title: "الاستخدام الأخلاقي للمعلومات والنزاهة الأكاديمية",
+    tag: "أخلاقيات المعلومات", bg: "bg-4", icon: "⚖️", time: "9 دقائق",
+    summary: "مبادئ النزاهة الأكاديمية وحقوق الملكية الفكرية وكيفية تجنب الانتحال في الأبحاث الجامعية.",
+    body: `<h2>الاستخدام الأخلاقي للمعلومات والنزاهة الأكاديمية</h2>
+    <p>المعيار الخامس من معايير ACRL لمحو الأمية المعلوماتية ينص صراحة على ضرورة فهم القضايا الأخلاقية والقانونية المتعلقة باستخدام المعلومات. هذا البعد الأخلاقي لا يقل أهمية عن المهارات التقنية في البحث والتقييم.</p>
+    <h4>أنواع الانتحال الأكاديمي</h4>
+    <ul>
+      <li><strong>النسخ المباشر:</strong> نقل نص كما هو دون إسناد — وهو أخطر أنواع الانتحال وأوضحها.</li>
+      <li><strong>إعادة الصياغة بدون إسناد:</strong> تغيير كلمات النص الأصلي مع الحفاظ على الأفكار دون ذكر المصدر.</li>
+      <li><strong>الانتحال الذاتي:</strong> إعادة تقديم عمل سابق لك كعمل جديد دون الإشارة إلى ذلك.</li>
+      <li><strong>التلفيق:</strong> اختراع بيانات أو نتائج بحثية غير حقيقية.</li>
+    </ul>
+    <h4>مبادئ الاستخدام العادل (Fair Use)</h4>
+    <p>يسمح القانون باستخدام أجزاء محدودة من الأعمال المحمية بحقوق النشر لأغراض تعليمية وبحثية، بشرط الإسناد الصحيح وعدم الإضرار بالقيمة التجارية للعمل الأصلي. ومع ذلك، فالاستخدام العادل ليس رخصة مفتوحة — يجب دائماً تقييم كل حالة على حدة.</p>
+    <h4>أدوات كشف الانتحال</h4>
+    <ul>
+      <li>Turnitin — الأكثر استخداماً في الجامعات العالمية</li>
+      <li>iThenticate — متخصص في الأبحاث الأكاديمية</li>
+      <li>Quetext / Grammarly — بدائل مجانية أو منخفضة التكلفة</li>
+    </ul>`,
+    refs: [
+      { text: 'ACRL (2000). Information Literacy Competency Standards — Standard Five.', url: 'https://www.ala.org/acrl' },
+    ]
+  },
+  {
+    title: "نصائح الوعي الرقمي: دليل عملي لطلاب الجامعات",
+    tag: "الوعي الرقمي", bg: "bg-5", icon: "🛡️", time: "7 دقائق",
+    summary: "إرشادات عملية مبنية على توصيات اليونسكو وأكاديمية التربية الإعلامية في بيروت (MDLAB).",
+    body: `<h2>نصائح الوعي الرقمي: دليل عملي لطلاب الجامعات</h2>
+    <p>أكدت أكاديمية التربية الإعلامية والرقمية في بيروت (MDLAB) — الحائزة على جائزة اليونسكو 2015 — أن التثقيف الإعلامي والرقمي يجب أن يكون مطلباً أساسياً لجميع طلاب الجامعات، وليس فقط لطلاب الإعلام والاتصال.</p>
+    <h4>قواعد ذهبية للوعي الرقمي</h4>
+    <ul>
+      <li><strong>توقف — فكّر — تحقق:</strong> قبل مشاركة أي محتوى عبر وسائل التواصل، خذ لحظة للتفكير والتحقق. السرعة في النشر هي سلاح الأخبار المضللة الأقوى.</li>
+      <li><strong>اعرف مصادرك:</strong> تحقق من هوية الناشر وتاريخ النشر والمصادر المذكورة. المواقع الموثوقة لها سياسة تحريرية واضحة.</li>
+      <li><strong>احذر الفقاعات المعلوماتية:</strong> خوارزميات مواقع التواصل تعرض لك محتوى يتوافق مع اهتماماتك فقط. نوّع مصادر معلوماتك لتجنب "غرف الصدى".</li>
+      <li><strong>قيِّم العناوين بحذر:</strong> العناوين المثيرة للمشاعر القوية (غضب، خوف، دهشة) غالباً تكون مصممة لجذب النقرات وليس لنقل المعلومات بدقة.</li>
+      <li><strong>تأكد من التاريخ:</strong> أحياناً تُعاد مشاركة أخبار قديمة كأنها جديدة. تحقق دائماً من تاريخ النشر الأصلي.</li>
+    </ul>
+    <h4>بناء عقلية نقدية</h4>
+    <p>أشارت دراسات جامعة ستانفورد إلى أن مهارة "القراءة الجانبية" — البحث عن مصادر خارجية للتحقق — أكثر فعالية من التحليل المعمق للمصدر الواحد. هذه المهارة يمكن تطويرها بالممارسة المستمرة والتعرض لوجهات نظر متنوعة.</p>`,
+    refs: [
+      { text: 'MDLAB (2015). Media and Digital Literacy Academy of Beirut — UNESCO Award Winner.', url: 'https://soas.lau.edu.lb/academics/centers-institutes/imrt/programs/media-digital-literacy.php' },
+      { text: 'Melki, J. (2015). Media Literacy Offers the Arab World a Way Forward. Al-Fanar Media.', url: 'https://www.al-fanarmedia.org/2015/07/media-literacy-offers-the-arab-world-a-way-forward/' },
+    ]
+  }
+];
+
+/* ====== RENDER ARTICLE CARDS ====== */
+const grid = document.getElementById('articlesGrid');
+articles.forEach((a, i) => {
+  grid.innerHTML += `<div class="article-card animate-on-scroll ${i>0?'delay-'+(i%4+1):''}" onclick="openArticle(${i})">
+    <div class="article-img"><div class="article-img-bg ${a.bg}">${a.icon}</div><span class="article-tag">${a.tag}</span><span class="article-reading-time">⏱ ${a.time}</span></div>
+    <div class="article-content"><h3>${a.title}</h3><p>${a.summary}</p><div class="article-meta"><span>${a.refs.length} مراجع أكاديمية</span><span class="article-link">اقرأ المزيد ←</span></div></div></div>`;
+});
+
+/* ====== QUIZ DATA (10 QUESTIONS) ====== */
+const quizData = [
+  { question: "ما هو تعريف محو الأمية المعلوماتية وفق جمعية المكتبات الأمريكية (ALA)؟", options: ["القدرة على استخدام الحاسوب","القدرة على إدراك الحاجة للمعلومات وتحديدها وتقييمها واستخدامها بفعالية","مهارة القراءة والكتابة","القدرة على تصفح الإنترنت بسرعة"], correct:1, fc:"صحيح! هذا هو التعريف الرسمي لجمعية المكتبات الأمريكية منذ 1989.", fw:"الإجابة: القدرة على إدراك الحاجة للمعلومات وتحديدها وتقييمها واستخدامها بفعالية (تعريف ALA 1989)." },
+  { question: "أي معيار من معايير CRAAP يتعلق بالتحقق من هوية المؤلف ومؤهلاته؟", options: ["الحداثة (Currency)","الصلة (Relevance)","المصداقية (Authority)","الغرض (Purpose)"], correct:2, fc:"أحسنت! المصداقية (Authority) تتعلق بهوية المؤلف ومؤهلاته.", fw:"الإجابة: المصداقية (Authority) — تتعلق بمن كتب المحتوى وما مؤهلاته العلمية." },
+  { question: "ما هي أقدم منصة عربية متخصصة في التحقق من الأخبار الكاذبة؟", options: ["مسبار (2019)","فتبينوا (2014)","هيئة مكافحة الإشاعات (2012)","ده بجد؟ (2013)"], correct:2, fc:"صحيح! هيئة مكافحة الإشاعات انطلقت من السعودية عام 2012.", fw:"الإجابة: هيئة مكافحة الإشاعات (2012) — من أوائل المنصات العربية لمكافحة الأخبار الكاذبة." },
+  { question: "ما هي تقنية 'القراءة الجانبية' (Lateral Reading) التي أثبتت فعاليتها في كشف التضليل؟", options: ["قراءة المقال كاملاً بتمعن","البحث عن مصادر خارجية للتحقق بدلاً من تحليل المصدر الأصلي فقط","قراءة التعليقات على المنشور","مقارنة العناوين الإخبارية فقط"], correct:1, fc:"ممتاز! القراءة الجانبية أثبتت فعاليتها في دراسات جامعة ستانفورد.", fw:"الإجابة: البحث عن مصادر خارجية للتحقق — وهي الطريقة التي يستخدمها المحققون المحترفون." },
+  { question: "ما هي الأداة المستخدمة لكشف التلاعب في الصور الرقمية؟", options: ["Microsoft Word","FotoForensics","Google Docs","Adobe Reader"], correct:1, fc:"صحيح! FotoForensics أداة متخصصة في كشف التلاعب بالصور عبر تحليل البيانات الوصفية.", fw:"الإجابة: FotoForensics — أداة تحلل البيانات الوصفية للصور وتكشف مناطق التلاعب." },
+  { question: "أطلقت اليونسكو المنتدى الإقليمي لمحو الأمية الإعلامية في الدول العربية عام 2015 في أي مدينة؟", options: ["بيروت","الرياض","القاهرة","عمّان"], correct:2, fc:"صحيح! عُقد المنتدى في القاهرة بمشاركة 140 مشاركاً من 14 دولة عربية.", fw:"الإجابة: القاهرة — بمشاركة 140 مشاركاً من 14 دولة عربية." },
+  { question: "أي مما يلي يُعد شكلاً من أشكال الانتحال الأكاديمي؟", options: ["الاقتباس المباشر مع ذكر المصدر","إعادة صياغة أفكار باحث آخر دون إسناد","استخدام معلومات من قاموس","الإشارة إلى دراسة سابقة في المقدمة"], correct:1, fc:"أحسنت! إعادة الصياغة بدون إسناد تُعد انتحالاً حتى لو لم تنسخ النص حرفياً.", fw:"الإجابة: إعادة صياغة أفكار دون إسناد — تغيير الكلمات مع سرقة الأفكار يُعد انتحالاً." },
+  { question: "ما هو 'الانحياز التأكيدي' (Confirmation Bias)؟", options: ["تصديق الأخبار المنشورة في الصحف الرسمية فقط","ميل الشخص لتصديق المعلومات التي تتوافق مع معتقداته السابقة","رفض جميع المعلومات الجديدة","الاعتماد على مصدر واحد للمعلومات"], correct:1, fc:"صحيح! الانحياز التأكيدي من أخطر التحيزات المعرفية التي تعيق التفكير النقدي.", fw:"الإجابة: ميل الشخص لتصديق ما يتوافق مع معتقداته — من أبرز العوائق أمام التحقق الموضوعي." },
+  { question: "ما هي أفضل ممارسة عند استلام خبر مثير عبر واتساب؟", options: ["إعادة إرساله فوراً للمجموعات","التحقق من المصدر الأصلي والبحث في منصات التحقق","حذفه دون قراءته","الاعتماد على عدد مرات إعادة التوجيه كمقياس"], correct:1, fc:"ممتاز! التحقق أولاً ثم المشاركة — قاعدة ذهبية في الوعي الرقمي.", fw:"الإجابة: التحقق من المصدر الأصلي — منصات مثل مسبار وفتبينوا متخصصة في ذلك." },
+  { question: "حصلت أكاديمية التربية الإعلامية والرقمية في بيروت (MDLAB) على جائزة اليونسكو في أي عام؟", options: ["2013","2015","2018","2020"], correct:1, fc:"صحيح! حصلت MDLAB على جائزة اليونسكو-UNAoC لمحو الأمية الإعلامية عام 2015.", fw:"الإجابة: 2015 — تقديراً لجهودها في نشر التربية الإعلامية في المنطقة العربية." },
+];
+
+let currentQ=0, selectedOpt=-1, score=0, answered=false, totalXP=0;
+
+function loadQuestion() {
+  const q=quizData[currentQ];
+  document.getElementById('quizQuestion').textContent=q.question;
+  document.getElementById('quizProgressFill').style.width=((currentQ+1)/quizData.length*100)+'%';
+  document.getElementById('quizProgressText').textContent=`${currentQ+1} / ${quizData.length}`;
+  const markers=['أ','ب','ج','د'];
+  document.getElementById('quizOptions').innerHTML=q.options.map((o,i)=>`<div class="quiz-option" onclick="selectOption(${i})" id="opt${i}"><span class="quiz-option-marker">${markers[i]}</span><span>${o}</span></div>`).join('');
+  document.getElementById('quizFeedback').className='quiz-feedback';
+  document.getElementById('quizFeedback').textContent='';
+  document.getElementById('quizBtn').disabled=true;
+  document.getElementById('quizBtn').textContent='تحقق من الإجابة';
+  selectedOpt=-1; answered=false;
+}
+
+function selectOption(i) { if(answered)return; selectedOpt=i; document.querySelectorAll('.quiz-option').forEach((e,j)=>e.classList.toggle('selected',j===i)); document.getElementById('quizBtn').disabled=false; }
+
+function handleQuizAction() {
+  if(!answered) {
+    answered=true; const q=quizData[currentQ]; const fb=document.getElementById('quizFeedback');
+    document.querySelectorAll('.quiz-option').forEach((e,i)=>{ e.classList.remove('selected'); if(i===q.correct)e.classList.add('correct'); else if(i===selectedOpt)e.classList.add('wrong'); });
+    if(selectedOpt===q.correct){ score++; totalXP+=20; updateXP(); fb.className='quiz-feedback correct-fb'; fb.textContent=q.fc; }
+    else { fb.className='quiz-feedback wrong-fb'; fb.textContent=q.fw; }
+    document.getElementById('quizBtn').textContent=currentQ<quizData.length-1?'السؤال التالي ←':'عرض النتائج';
+  } else {
+    currentQ++;
+    if(currentQ<quizData.length) loadQuestion();
+    else showResults();
+  }
+}
+
+function showResults() {
+  const pct=Math.round(score/quizData.length*100);
+  let badge='', msg='';
+  if(pct>=80){badge='🏆 خبير التحقق';msg='أداء متميز! لديك مهارات قوية في تقييم المعلومات.';totalXP+=50;}
+  else if(pct>=60){badge='🥈 باحث واعٍ';msg='أداء جيد! واصل التعلّم لتعزيز مهاراتك.';totalXP+=30;}
+  else{badge='📖 متعلم نشط';msg='بداية جيدة! اقرأ المقالات لتحسين معرفتك.';totalXP+=10;}
+  updateXP();
+  document.getElementById('quizContent').style.display='none';
+  const r=document.getElementById('quizResults'); r.style.display='block';
+  r.innerHTML=`<div class="quiz-score-circle"><div class="quiz-score-value">${pct}%</div><div class="quiz-score-label">${score} من ${quizData.length}</div></div><div class="quiz-badge">${badge}</div><h3>نتيجتك</h3><p>${msg}</p><button class="quiz-btn" onclick="restartQuiz()">أعد الاختبار</button>`;
+}
+
+function restartQuiz() { currentQ=0;score=0;selectedOpt=-1;answered=false; document.getElementById('quizContent').style.display='block'; document.getElementById('quizResults').style.display='none'; loadQuestion(); }
+function updateXP() { document.getElementById('xpValue').textContent=totalXP+' XP'; }
+
+/* ====== ARTICLE MODAL ====== */
+function openArticle(i) {
+  totalXP+=10; updateXP();
+  const a=articles[i];
+  let refsHtml='<div class="modal-refs"><h4>📚 المراجع الأكاديمية</h4>';
+  a.refs.forEach(r=>{ refsHtml+=`<div class="ref-item">${r.text}<br><a href="${r.url}" target="_blank">${r.url}</a></div>`; });
+  refsHtml+='</div>';
+  document.getElementById('articleBody').innerHTML=a.body+refsHtml;
+  document.getElementById('articleModal').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeArticle() { document.getElementById('articleModal').classList.remove('active'); document.body.style.overflow=''; }
+document.getElementById('articleModal').addEventListener('click',function(e){if(e.target===this)closeArticle();});
+
+/* ====== FORM ====== */
+function handleFormSubmit(e) { e.preventDefault(); totalXP+=5; updateXP(); document.getElementById('contactForm').style.display='none'; document.getElementById('formSuccess').style.display='block'; }
+
+/* ====== SCROLL EFFECTS ====== */
+window.addEventListener('scroll',function(){
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+  const ws=document.documentElement.scrollTop, h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  document.getElementById('progressBar').style.width=(ws/h*100)+'%';
+  document.getElementById('backToTop').classList.toggle('visible',window.scrollY>500);
+  document.querySelectorAll('section[id]').forEach(s=>{
+    const t=s.offsetTop-100, b=t+s.offsetHeight, id=s.getAttribute('id');
+    if(window.scrollY>=t&&window.scrollY<b) document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+  });
+});
+
+const observer=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('visible');}),{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.animate-on-scroll').forEach(el=>observer.observe(el));
+
+function animateCounters(){document.querySelectorAll('.hero-stat-value[data-count]').forEach(el=>{const t=parseInt(el.dataset.count);let c=0;const inc=t/40;const timer=setInterval(()=>{c+=inc;if(c>=t){el.textContent=t+'+';clearInterval(timer);}else el.textContent=Math.floor(c);},30);});}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+document.addEventListener('DOMContentLoaded',()=>{loadQuestion();setTimeout(animateCounters,800);});
+</script>
+
+<!-- ==================== LOGIN/REGISTER MODAL ==================== -->
+<style>
+/* ====== AUTH MODAL ====== */
+.auth-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 11, 26, 0.92);
+  backdrop-filter: blur(12px);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  overflow-y: auto;
+}
+.auth-modal-overlay.active { display: flex; }
+.auth-modal {
+  background: rgba(255,255,255,0.98);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.4), 0 0 60px rgba(0,212,255,0.1);
+  border: 1px solid rgba(0,212,255,0.15);
+  animation: scaleIn 0.35s ease;
+  position: relative;
+}
+.auth-modal-close {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #F1F5F9;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  color: var(--text-mid);
+}
+.auth-modal-close:hover { background: #E2E8F0; color: var(--text-dark); }
+.auth-modal-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.auth-modal-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent-glow), var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--primary);
+  margin: 0 auto 1rem;
+  box-shadow: 0 6px 20px rgba(0,212,255,0.25);
+}
+.auth-modal-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 0.4rem;
+}
+.auth-modal-header p {
+  color: var(--text-mid);
+  font-size: 0.9rem;
+}
+
+/* Tabs */
+.auth-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1.5rem;
+  background: var(--surface-alt);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+.auth-tab {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-mid);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: var(--transition);
+}
+.auth-tab.active {
+  background: white;
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Form */
+.auth-form-group {
+  margin-bottom: 1.2rem;
+  position: relative;
+}
+.auth-form-group label {
+  display: block;
+  color: var(--text-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.auth-form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border: 2px solid #E2E8F0;
+  border-radius: var(--radius-sm);
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: var(--transition);
+  outline: none;
+}
+.auth-form-group input:focus {
+  border-color: var(--accent-glow);
+  box-shadow: 0 0 0 3px rgba(0,212,255,0.08);
+  background: white;
+}
+.auth-form-group input.error {
+  border-color: var(--error);
+  background: #FEF2F2;
+}
+.auth-form-group input::placeholder { color: var(--text-light); }
+
+.auth-password-toggle {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-light);
+  font-size: 1rem;
+  padding: 4px;
+  transition: var(--transition);
+}
+.auth-password-toggle:hover { color: var(--accent); }
+
+.auth-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+  font-size: 0.8rem;
+}
+.auth-remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--text-mid);
+  font-weight: 500;
+}
+.auth-remember input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+
+.auth-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  background: linear-gradient(135deg, var(--accent-glow), var(--accent));
+  color: var(--primary);
+}
+.auth-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0,212,255,0.3);
+}
+.auth-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 1.2rem 0;
+  color: var(--text-light);
+  font-size: 0.8rem;
+}
+.auth-divider::before, .auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #E2E8F0;
+}
+
+.auth-social {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.auth-social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: 2px solid #E2E8F0;
+  background: white;
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.auth-social-btn:hover {
+  border-color: var(--accent-glow);
+  background: rgba(0,212,255,0.03);
+}
+.auth-social-btn svg { width: 18px; height: 18px; }
+
+/* Alerts */
+.auth-alert {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  animation: fadeIn 0.3s ease;
+}
+.auth-alert.error {
+  display: flex;
+  background: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #FECACA;
+}
+.auth-alert.success {
+  display: flex;
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+.auth-alert.shake { animation: shake 0.5s ease; }
+
+/* Strength bar */
+.auth-strength-bar {
+  display: flex;
+  gap: 3px;
+  margin-top: 4px;
+  height: 3px;
+}
+.auth-strength-segment {
+  flex: 1;
+  background: #E2E8F0;
+  border-radius: 2px;
+  transition: var(--transition);
+}
+.auth-strength-segment.weak { background: var(--error); }
+.auth-strength-segment.medium { background: var(--gold); }
+.auth-strength-segment.strong { background: var(--success); }
+.auth-strength-text {
+  font-size: 0.75rem;
+  margin-top: 3px;
+  font-weight: 600;
+}
+
+/* User menu in navbar */
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-glow), var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: white;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.user-avatar:hover { transform: scale(1.1); }
+.user-name {
+  color: rgba(255,255,255,0.9);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.logout-btn {
+  background: rgba(239,68,68,0.15);
+  border: 1px solid rgba(239,68,68,0.3);
+  color: #FECACA;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font-body);
+}
+.logout-btn:hover {
+  background: rgba(239,68,68,0.3);
+  color: white;
+}
+
+@media (max-width: 480px) {
+  .auth-modal { padding: 1.5rem; border-radius: var(--radius); }
+  .auth-modal-header h2 { font-size: 1.2rem; }
+  .auth-social { grid-template-columns: 1fr; }
+}
+</style>
+
+<!-- Auth Modal -->
+<div class="auth-modal-overlay" id="authModal">
+  <div class="auth-modal">
+    <button class="auth-modal-close" onclick="closeAuthModal()">✕</button>
+
+    <div class="auth-modal-header">
+      <div class="auth-modal-logo">بـ</div>
+      <h2 id="authModalTitle">تسجيل الدخول</h2>
+      <p id="authModalSubtitle">أهلاً بك في منصة توعية</p>
+    </div>
+
+    <div class="auth-alert error" id="authError"><span>⚠️</span><span id="authErrorText"></span></div>
+    <div class="auth-alert success" id="authSuccess"><span>✅</span><span id="authSuccessText"></span></div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+      <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">إنشاء حساب</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="modalLoginForm" onsubmit="handleModalLogin(event)">
+      <div class="auth-form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="modalLoginEmail" placeholder="example@email.com" required autocomplete="email">
+      </div>
+      <div class="auth-form-group" style="position:relative;">
+        <label>كلمة المرور</label>
+        <input type="password" id="modalLoginPassword" placeholder="••••••••" required style="padding-left:40px;" autocomplete="current-password">
+        <button type="button" class="auth-password-toggle" onclick="toggleModalPassword('modalLoginPassword',this)">👁️</button>
+      </div>
+      <div class="auth-row-between">
+        <label class="auth-remember"><input type="checkbox" id="modalRemember"><span>تذكرني</span></label>
+        <a href="#" style="color:var(--accent);font-size:0.8rem;font-weight:600;text-decoration:none;" onclick="forgotPassword()">نسيت كلمة المرور؟</a>
+      </div>
+      <button type="submit" class="auth-btn" id="modalLoginBtn"><span id="modalLoginBtnText">تسجيل الدخول</span></button>
+    </form>
+
+    <!-- Register Form -->
+    <form id="modalRegisterForm" onsubmit="handleModalRegister(event)" style="display:none;">
+      <div class="auth-form-group">
+        <label>الاسم الكامل</label>
+        <input type="text" id="modalRegName" placeholder="محمد أحمد" required autocomplete="name">
+      </div>
+      <div class="auth-form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="modalRegEmail" placeholder="example@email.com" required autocomplete="email">
+      </div>
+      <div class="auth-form-group" style="position:relative;">
+        <label>كلمة المرور</label>
+        <input type="password" id="modalRegPassword" placeholder="••••••••" required minlength="6" style="padding-left:40px;" oninput="checkModalStrength(this.value)">
+        <button type="button" class="auth-password-toggle" onclick="toggleModalPassword('modalRegPassword',this)">👁️</button>
+        <div class="auth-strength-bar" id="modalStrengthBar">
+          <div class="auth-strength-segment"></div><div class="auth-strength-segment"></div>
+          <div class="auth-strength-segment"></div><div class="auth-strength-segment"></div>
+        </div>
+        <div class="auth-strength-text" id="modalStrengthText"></div>
+      </div>
+      <div class="auth-form-group" style="position:relative;">
+        <label>تأكيد كلمة المرور</label>
+        <input type="password" id="modalRegConfirm" placeholder="••••••••" required style="padding-left:40px;">
+        <button type="button" class="auth-password-toggle" onclick="toggleModalPassword('modalRegConfirm',this)">👁️</button>
+      </div>
+      <div class="auth-form-group">
+        <label class="auth-remember" style="font-size:0.8rem;">
+          <input type="checkbox" id="modalRegTerms" required>
+          <span>أوافق على الشروط</span>
+        </label>
+      </div>
+      <button type="submit" class="auth-btn" id="modalRegBtn"><span id="modalRegBtnText">إنشاء الحساب</span></button>
+    </form>
+
+    <div class="auth-divider">أو</div>
+    <div class="auth-social">
+      <button class="auth-social-btn" onclick="socialAuth('google')">
+        <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Google
+      </button>
+      <button class="auth-social-btn" onclick="socialAuth('microsoft')">
+        <svg viewBox="0 0 21 21"><rect fill="#f25022" x="0" y="0" width="10" height="10"/><rect fill="#00a4ef" x="11" y="0" width="10" height="10"/><rect fill="#7fba00" x="0" y="11" width="10" height="10"/><rect fill="#ffb900" x="11" y="11" width="10" height="10"/></svg>
+        Microsoft
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ====== AUTH SYSTEM ======
+const DB_KEY = 'basira_users';
+const SESSION_KEY = 'basira_session';
+
+function getUsers() {
+  const data = localStorage.getItem(DB_KEY);
+  return data ? JSON.parse(data) : {};
+}
+function saveUsers(users) {
+  localStorage.setItem(DB_KEY, JSON.stringify(users));
+}
+function hashPassword(pw) {
+  let h = 0;
+  for (let i = 0; i < pw.length; i++) {
+    h = ((h << 5) - h) + pw.charCodeAt(i);
+    h = h & h;
+  }
+  return 'h_' + Math.abs(h).toString(16);
+}
+function getSession() {
+  const d = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
+  return d ? JSON.parse(d) : null;
+}
+
+// ====== MODAL ======
+function openAuthModal(tab) {
+  document.getElementById('authModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+  if (tab) switchAuthTab(tab);
+  hideAuthAlerts();
+}
+function closeAuthModal() {
+  document.getElementById('authModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.getElementById('authModal').addEventListener('click', function(e) {
+  if (e.target === this) closeAuthModal();
+});
+
+// ====== TABS ======
+function switchAuthTab(tab) {
+  document.getElementById('modalLoginForm').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('modalRegisterForm').style.display = tab === 'register' ? 'block' : 'none';
+  document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+  document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+  document.getElementById('authModalTitle').textContent = tab === 'login' ? 'تسجيل الدخول' : 'إنشاء حساب جديد';
+  document.getElementById('authModalSubtitle').textContent = tab === 'login' ? 'أهلاً بك في منصة توعية' : 'انضم لمنصة توعية وابدأ رحلة التعلم';
+  hideAuthAlerts();
+}
+
+// ====== PASSWORD TOGGLE ======
+function toggleModalPassword(id, btn) {
+  const inp = document.getElementById(id);
+  if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+  else { inp.type = 'password'; btn.textContent = '👁️'; }
+}
+
+// ====== STRENGTH ======
+function checkModalStrength(pw) {
+  const segs = document.querySelectorAll('#modalStrengthBar .auth-strength-segment');
+  const txt = document.getElementById('modalStrengthText');
+  let s = 0;
+  if (pw.length >= 6) s++;
+  if (pw.length >= 10) s++;
+  if (/[A-Z]/.test(pw)) s++;
+  if (/[0-9]/.test(pw)) s++;
+  if (/[^A-Za-z0-9]/.test(pw)) s++;
+  segs.forEach((seg, i) => {
+    seg.className = 'auth-strength-segment';
+    if (i < s) seg.classList.add(s <= 2 ? 'weak' : s <= 3 ? 'medium' : 'strong');
+  });
+  if (!pw) txt.textContent = '';
+  else { txt.textContent = s <= 2 ? 'ضعيفة' : s <= 3 ? 'متوسطة' : 'قوية'; txt.className = 'auth-strength-text ' + (s <= 2 ? 'weak' : s <= 3 ? 'medium' : 'strong'); }
+}
+
+// ====== ALERTS ======
+function hideAuthAlerts() {
+  document.getElementById('authError').style.display = 'none';
+  document.getElementById('authSuccess').style.display = 'none';
+}
+function showAuthError(msg) {
+  const el = document.getElementById('authError');
+  document.getElementById('authErrorText').textContent = msg;
+  el.style.display = 'flex';
+  el.classList.add('shake');
+  document.getElementById('authSuccess').style.display = 'none';
+  setTimeout(() => el.classList.remove('shake'), 500);
+}
+function showAuthSuccess(msg) {
+  document.getElementById('authSuccessText').textContent = msg;
+  document.getElementById('authSuccess').style.display = 'flex';
+  document.getElementById('authError').style.display = 'none';
+}
+
+// ====== LOGIN ======
+function handleModalLogin(e) {
+  e.preventDefault();
+  hideAuthAlerts();
+  const email = document.getElementById('modalLoginEmail').value.trim().toLowerCase();
+  const pw = document.getElementById('modalLoginPassword').value;
+  if (!email || !pw) { showAuthError('الرجاء إدخال البريد وكلمة المرور'); return; }
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!re.test(email)) { showAuthError('بريد إلكتروني غير صحيح'); return; }
+
+  const btn = document.getElementById('modalLoginBtn');
+  const btnTxt = document.getElementById('modalLoginBtnText');
+  btn.disabled = true;
+  btnTxt.innerHTML = '<div class="spinner" style="width:18px;height:18px;border:2px solid rgba(10,38,71,0.2);border-top-color:var(--primary);"></div>';
+
+  setTimeout(() => {
+    const users = getUsers();
+    if (!users[email]) { showAuthError('هذا البريد غير مسجل. أنشئ حساباً'); btn.disabled = false; btnTxt.textContent = 'تسجيل الدخول'; setTimeout(() => switchAuthTab('register'), 1200); return; }
+    if (users[email].password !== hashPassword(pw)) { showAuthError('كلمة المرور غير صحيحة'); btn.disabled = false; btnTxt.textContent = 'تسجيل الدخول'; return; }
+    const sess = { email: email, name: users[email].name, loginTime: new Date().toISOString(), xp: users[email].xp || 0 };
+    if (document.getElementById('modalRemember').checked) localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+    else sessionStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+    showAuthSuccess('تم تسجيل الدخول بنجاح!');
+    setTimeout(() => { closeAuthModal(); updateNavbarForUser(); }, 1000);
+  }, 800);
+}
+
+// ====== REGISTER ======
+function handleModalRegister(e) {
+  e.preventDefault();
+  hideAuthAlerts();
+  const name = document.getElementById('modalRegName').value.trim();
+  const email = document.getElementById('modalRegEmail').value.trim().toLowerCase();
+  const pw = document.getElementById('modalRegPassword').value;
+  const cpw = document.getElementById('modalRegConfirm').value;
+  if (!name || !email || !pw || !cpw) { showAuthError('الرجاء ملء جميع الحقول'); return; }
+  if (name.length < 2) { showAuthError('الاسم قصير جداً'); return; }
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!re.test(email)) { showAuthError('بريد إلكتروني غير صحيح'); return; }
+  if (pw.length < 6) { showAuthError('كلمة المرور يجب أن تكون 6 أحرف على الأقل'); return; }
+  if (pw !== cpw) { showAuthError('كلمتا المرور غير متطابقتين'); return; }
+  if (!document.getElementById('modalRegTerms').checked) { showAuthError('يجب الموافقة على الشروط'); return; }
+
+  const btn = document.getElementById('modalRegBtn');
+  const btnTxt = document.getElementById('modalRegBtnText');
+  btn.disabled = true;
+  btnTxt.innerHTML = '<div class="spinner" style="width:18px;height:18px;border:2px solid rgba(10,38,71,0.2);border-top-color:var(--primary);"></div>';
+
+  setTimeout(() => {
+    const users = getUsers();
+    if (users[email]) { showAuthError('هذا البريد مسجل بالفعل'); btn.disabled = false; btnTxt.textContent = 'إنشاء الحساب'; setTimeout(() => switchAuthTab('login'), 1200); return; }
+    users[email] = { name: name, email: email, password: hashPassword(pw), createdAt: new Date().toISOString(), xp: 0 };
+    saveUsers(users);
+    const sess = { email: email, name: name, loginTime: new Date().toISOString(), xp: 0 };
+    localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+    showAuthSuccess('تم إنشاء الحساب بنجاح!');
+    setTimeout(() => { closeAuthModal(); updateNavbarForUser(); }, 1200);
+  }, 800);
+}
+
+// ====== FORGOT ======
+function forgotPassword() {
+  const email = document.getElementById('modalLoginEmail').value.trim();
+  if (!email) { showAuthError('أدخل بريدك أولاً'); return; }
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!re.test(email)) { showAuthError('بريد غير صحيح'); return; }
+  const users = getUsers();
+  if (!users[email]) { showAuthError('هذا البريد غير مسجل'); return; }
+  showAuthSuccess('تم إرسال رابط إعادة التعيين إلى ' + email);
+}
+
+// ====== SOCIAL ======
+function socialAuth(provider) {
+  showAuthSuccess('جاري الاتصال بـ ' + provider + '...');
+  setTimeout(() => {
+    const email = 'user_' + Date.now() + '@' + provider + '.com';
+    const name = 'مستخدم ' + provider;
+    const users = getUsers();
+    if (!users[email]) {
+      users[email] = { name: name, email: email, password: hashPassword(Math.random().toString()), createdAt: new Date().toISOString(), xp: 0, provider: provider };
+      saveUsers(users);
+    }
+    const sess = { email: email, name: name, loginTime: new Date().toISOString(), xp: users[email].xp || 0, provider: provider };
+    localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+    setTimeout(() => { closeAuthModal(); updateNavbarForUser(); }, 800);
+  }, 1200);
+}
+
+// ====== NAVBAR USER ======
+function updateNavbarForUser() {
+  const sess = getSession();
+  const xpBadge = document.querySelector('.xp-badge');
+  if (!xpBadge) return;
+  const parent = xpBadge.parentElement;
+  if (sess) {
+    parent.innerHTML = `
+      <div class="user-menu">
+        <div class="user-avatar" title="${sess.name}">${sess.name.charAt(0)}</div>
+        <span class="user-name">${sess.name.split(' ')[0]}</span>
+        <div class="xp-badge"><span>⭐</span> <span id="xpValue">${sess.xp || 0} XP</span></div>
+        <button class="logout-btn" onclick="logoutUser()">خروج</button>
+      </div>`;
+  } else {
+    parent.innerHTML = `
+      <a href="#" onclick="openAuthModal('login');return false;" class="btn" style="padding:8px 20px;font-size:0.85rem;background:linear-gradient(135deg,var(--accent-glow),var(--accent));color:var(--primary);border-radius:var(--radius-sm);text-decoration:none;">تسجيل الدخول</a>
+      <div class="xp-badge"><span>⭐</span> <span id="xpValue">0 XP</span></div>`;
+  }
+}
+
+function logoutUser() {
+  localStorage.removeItem(SESSION_KEY);
+  sessionStorage.removeItem(SESSION_KEY);
+  updateNavbarForUser();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ====== INIT ======
+document.addEventListener('DOMContentLoaded', () => {
+  updateNavbarForUser();
+});
+
+/* ====== FIX ALL ANCHOR LINKS - prevent new tab ====== */
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  // Skip links that already have onclick handlers (like auth modal)
+  if (link.getAttribute('onclick')) return;
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const href = this.getAttribute('href');
+    if (href === '#') return;
+    const targetId = href.substring(1);
+    const target = document.getElementById(targetId);
+    if (target) {
+      const offset = 80;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    }
+    // Close mobile menu if open
+    const navLinks = document.getElementById('navLinks');
+    if (navLinks) navLinks.classList.remove('open');
+  });
+});
+
+</script>
+
+</body>
+</html>
